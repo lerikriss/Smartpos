@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const { createOrder, getOrders, getOrder, updateOrderStatus, updateItemStatus, cancelOrder, getKitchenOrders } = require('../controllers/orderController');
+const { protect } = require('../middleware/auth');
+router.use(protect);
+router.post('/', createOrder);
+router.get('/business/:businessId', getOrders);
+router.get('/kitchen/:businessId', getKitchenOrders);
+router.get('/:id', getOrder);
+router.put('/:id/status', updateOrderStatus);
+router.put('/:id/items/:itemId/status', updateItemStatus);
+router.put('/:id/cancel', cancelOrder);
+module.exports = router;
